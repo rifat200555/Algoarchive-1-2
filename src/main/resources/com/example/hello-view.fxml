@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:id="rootPane"
+           style="-fx-background-color: linear-gradient(to bottom, #0a0a0a, #111827, #0a0a0a);"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.HelloController">
+
+    <VBox alignment="CENTER" spacing="30">
+
+        <!-- LOGO -->
+        <VBox alignment="CENTER" spacing="8">
+            <Text text="ALGOARCHIVE"
+                  style="-fx-fill: #e2e8f0; -fx-font-size: 48; -fx-font-weight: bold; -fx-font-family: 'Segoe UI';">
+                <effect><DropShadow radius="20" color="rgba(6,182,212,0.35)"/></effect>
+            </Text>
+            <Text text="Level Up Your Algorithmic Journey."
+                  style="-fx-fill: #06b6d4; -fx-font-size: 14; -fx-font-family: 'Segoe UI'; -fx-font-style: italic;"/>
+        </VBox>
+
+        <!-- ══════════ LOGIN BOX ══════════ -->
+        <VBox fx:id="loginBox" spacing="16" maxWidth="460"
+              style="-fx-background-color: #1a1a2e; -fx-background-radius: 16; -fx-border-color: #06b6d4; -fx-border-radius: 16; -fx-border-width: 1.5; -fx-padding: 35;">
+            <effect><DropShadow radius="25" color="rgba(6,182,212,0.2)"/></effect>
+
+            <Label text="USER ID" style="-fx-text-fill: #06b6d4; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <TextField fx:id="userIdField" promptText="Enter your username"
+                       style="-fx-background-color: #0f0f1a; -fx-text-fill: #f1f5f9; -fx-prompt-text-fill: #475569;
+                              -fx-background-radius: 10; -fx-border-color: #334155; -fx-padding: 12; -fx-font-size: 15px;"/>
+
+            <Label text="PASSWORD" style="-fx-text-fill: #06b6d4; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"
+                           style="-fx-background-color: #0f0f1a; -fx-text-fill: #f1f5f9; -fx-prompt-text-fill: #475569;
+                                  -fx-background-radius: 10; -fx-border-color: #334155; -fx-padding: 12; -fx-font-size: 15px;"/>
+
+            <!-- Error label -->
+            <Label fx:id="errorLabel" text="" visible="false" managed="false"
+                   style="-fx-text-fill: #ef4444; -fx-font-size: 12; -fx-font-weight: bold;"/>
+
+            <Button fx:id="loginBtn" text="LOGIN" onAction="#onLoginClick" maxWidth="Infinity"
+                    style="-fx-background-color: #06b6d4; -fx-text-fill: #0a0a0a; -fx-font-weight: bold;
+                           -fx-background-radius: 10; -fx-padding: 14; -fx-cursor: hand; -fx-font-size: 15;"/>
+
+            <!-- Register link -->
+            <HBox alignment="CENTER" spacing="6">
+                <Text text="Don't have an account?" style="-fx-fill: #94a3b8; -fx-font-size: 13;"/>
+                <Button text="Register here" onAction="#onShowRegister"
+                        style="-fx-background-color: transparent; -fx-text-fill: #06b6d4; -fx-font-size: 13;
+                               -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0; -fx-border-color: transparent;"/>
+            </HBox>
+        </VBox>
+
+        <!-- ══════════ REGISTER BOX ══════════ -->
+        <VBox fx:id="registerBox" spacing="14" maxWidth="460"
+              visible="false" managed="false"
+              style="-fx-background-color: #1a1a2e; -fx-background-radius: 16; -fx-border-color: #a78bfa; -fx-border-radius: 16; -fx-border-width: 1.5; -fx-padding: 35;">
+            <effect><DropShadow radius="25" color="rgba(167,139,250,0.2)"/></effect>
+
+            <Text text="CREATE ACCOUNT"
+                  style="-fx-fill: #a78bfa; -fx-font-size: 20; -fx-font-weight: 900; -fx-font-family: 'Segoe UI';"/>
+
+            <Label text="USERNAME" style="-fx-text-fill: #a78bfa; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <TextField fx:id="regUsernameField" promptText="Choose a username"
+                       style="-fx-background-color: #0f0f1a; -fx-text-fill: #f1f5f9; -fx-prompt-text-fill: #475569;
+                              -fx-background-radius: 10; -fx-border-color: #334155; -fx-padding: 12; -fx-font-size: 15px;"/>
+
+            <Label text="PASSWORD" style="-fx-text-fill: #a78bfa; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="regPasswordField" promptText="Choose a password (min 4 chars)"
+                           style="-fx-background-color: #0f0f1a; -fx-text-fill: #f1f5f9; -fx-prompt-text-fill: #475569;
+                                  -fx-background-radius: 10; -fx-border-color: #334155; -fx-padding: 12; -fx-font-size: 15px;"/>
+
+            <Label text="CONFIRM PASSWORD" style="-fx-text-fill: #a78bfa; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="regConfirmField" promptText="Repeat your password"
+                           style="-fx-background-color: #0f0f1a; -fx-text-fill: #f1f5f9; -fx-prompt-text-fill: #475569;
+                                  -fx-background-radius: 10; -fx-border-color: #334155; -fx-padding: 12; -fx-font-size: 15px;"/>
+
+            <!-- Register error -->
+            <Label fx:id="regErrorLabel" text="" visible="false" managed="false"
+                   style="-fx-text-fill: #ef4444; -fx-font-size: 12; -fx-font-weight: bold;"/>
+
+            <Button text="CREATE ACCOUNT" onAction="#onRegisterClick" maxWidth="Infinity"
+                    style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-weight: bold;
+                           -fx-background-radius: 10; -fx-padding: 14; -fx-cursor: hand; -fx-font-size: 15;"/>
+
+            <!-- Back to login link -->
+            <HBox alignment="CENTER" spacing="6">
+                <Text text="Already have an account?" style="-fx-fill: #94a3b8; -fx-font-size: 13;"/>
+                <Button text="Login here" onAction="#onShowLogin"
+                        style="-fx-background-color: transparent; -fx-text-fill: #06b6d4; -fx-font-size: 13;
+                               -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0; -fx-border-color: transparent;"/>
+            </HBox>
+        </VBox>
+
+        <!-- OR / GUEST -->
+        <VBox maxWidth="460" spacing="12">
+            <HBox alignment="CENTER" spacing="15">
+                <Separator HBox.hgrow="ALWAYS" style="-fx-background-color: #334155;"/>
+                <Text text="OR" style="-fx-fill: #64748b; -fx-font-size: 12;"/>
+                <Separator HBox.hgrow="ALWAYS" style="-fx-background-color: #334155;"/>
+            </HBox>
+            <Button text="ENTER AS GUEST  (Search only)" onAction="#onGuestClick" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-weight: bold;
+                           -fx-cursor: hand; -fx-border-color: #334155; -fx-border-radius: 10;
+                           -fx-padding: 12; -fx-font-size: 13;"/>
+<!--            <Button text="New Feature"-->
+<!--                    onAction="#handleNewFeatureClick"-->
+<!--                    maxWidth="Infinity"-->
+<!--                    style="-fx-background-color: #22c55e;-->
+<!--               -fx-text-fill: black;-->
+<!--               -fx-font-weight: bold;-->
+<!--               -fx-background-radius: 10;-->
+<!--               -fx-padding: 12;-->
+<!--               -fx-font-size: 13;"/>-->
+        </VBox>
+
+    </VBox>
+</StackPane>

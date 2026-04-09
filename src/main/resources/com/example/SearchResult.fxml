@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.SearchResultController"
+            style="-fx-background-color: #0a0a14;">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #0d0d1f; -fx-padding: 18 30; -fx-border-color: #1e293b; -fx-border-width: 0 0 1 0;">
+            <Button text="← Back to Search" onAction="#handleBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: #06b6d4; -fx-font-weight: 700; -fx-font-size: 13; -fx-cursor: hand;"/>
+            <Text text="🔍  SEARCH RESULTS"
+                  style="-fx-fill: #f1f5f9; -fx-font-size: 20; -fx-font-weight: 900; -fx-font-family: 'Segoe UI';"/>
+            <Text fx:id="resultCountText"
+                  style="-fx-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 700;"/>
+        </HBox>
+    </top>
+
+    <!-- RESULTS -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox fx:id="cardContainer" spacing="12"
+                  style="-fx-padding: 30 50; -fx-background-color: #0a0a14;" fillWidth="true"/>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

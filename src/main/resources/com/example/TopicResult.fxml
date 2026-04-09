@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.TopicResultController"
+      spacing="0"
+      prefWidth="1050" prefHeight="800"
+      style="-fx-background-color: linear-gradient(to bottom right, #0a0a0a, #0f172a, #1a1a2e);">
+
+    <!-- Top Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="22"
+          style="-fx-padding: 28 40;">
+
+        <!-- Back Button - bright cyan gradient like ARCHIVE NEW DATA -->
+        <Button text="←  BACK"
+                onAction="#handleBack"
+                style="-fx-background-color: linear-gradient(to right, #0891b2, #06b6d4);
+                       -fx-text-fill: #0a0a0a;
+                       -fx-font-weight: 900;
+                       -fx-font-size: 15;
+                       -fx-background-radius: 14;
+                       -fx-padding: 14 28;
+                       -fx-cursor: hand;
+                       -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.5), 15, 0, 0, 4);"/>
+
+        <!-- Topic Title -->
+        <Text fx:id="topicTitle"
+              style="-fx-fill: #f1f5f9;
+                     -fx-font-size: 28;
+                     -fx-font-weight: 900;
+                     -fx-font-family: 'Segoe UI';"/>
+    </HBox>
+
+    <!-- Decorative separator -->
+    <Region prefHeight="2"
+            style="-fx-background-color: linear-gradient(to right, transparent, #0891b2, #06b6d4, #0891b2, transparent);"/>
+
+    <!-- Scrollable Cards -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background: transparent;
+                       -fx-background-color: transparent;
+                       -fx-padding: 10;">
+
+        <content>
+            <VBox fx:id="cardContainer"
+                  spacing="14"
+                  alignment="TOP_CENTER"
+                  style="-fx-padding: 28 40;">
+            </VBox>
+        </content>
+
+    </ScrollPane>
+</VBox>
+
+
+
+
+
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+        <!--<?import javafx.scene.control.Button?>-->
+        <!--<?import javafx.scene.control.ScrollPane?>-->
+        <!--<?import javafx.scene.layout.VBox?>-->
+        <!--<?import javafx.scene.layout.HBox?>-->
+        <!--<?import javafx.scene.layout.Region?>-->
+        <!--<?import javafx.scene.text.Text?>-->
+        <!--<?import javafx.geometry.Insets?>-->
+
+        <!--<VBox xmlns:fx="http://javafx.com/fxml"-->
+        <!--      fx:controller="com.example.TopicResultController"-->
+        <!--      spacing="0"-->
+        <!--      prefWidth="1050" prefHeight="800"-->
+        <!--      style="-fx-background-color: linear-gradient(to bottom right, #0a0a0a, #0f172a, #1a1a2e);">-->
+
+        <!--    &lt;!&ndash; Top Bar &ndash;&gt;-->
+        <!--    <HBox alignment="CENTER_LEFT" spacing="20"-->
+        <!--          style="-fx-padding: 25 35;">-->
+
+        <!--        &lt;!&ndash; Back Button &ndash;&gt;-->
+        <!--        <Button text="←  Back"-->
+        <!--                onAction="#handleBack"-->
+        <!--                style="-fx-background-color: rgba(30,58,95,0.6);-->
+        <!--                       -fx-text-fill: #f1f5f9;-->
+        <!--                       -fx-font-weight: bold;-->
+        <!--                       -fx-font-size: 14;-->
+        <!--                       -fx-background-radius: 12;-->
+        <!--                       -fx-border-color: #1e3a5f;-->
+        <!--                       -fx-border-radius: 12;-->
+        <!--                       -fx-padding: 10 22;-->
+        <!--                       -fx-cursor: hand;"/>-->
+
+        <!--        &lt;!&ndash; Topic Title &ndash;&gt;-->
+        <!--        <Text fx:id="topicTitle"-->
+        <!--              style="-fx-fill: #f1f5f9;-->
+        <!--                     -fx-font-size: 26;-->
+        <!--                     -fx-font-weight: 900;-->
+        <!--                     -fx-font-family: 'Segoe UI';"/>-->
+        <!--    </HBox>-->
+
+        <!--    &lt;!&ndash; Decorative separator &ndash;&gt;-->
+        <!--    <Region prefHeight="1"-->
+        <!--            style="-fx-background-color: linear-gradient(to right, transparent, #1e3a5f, #06b6d4, #1e3a5f, transparent);"/>-->
+
+        <!--    &lt;!&ndash; Scrollable Cards &ndash;&gt;-->
+        <!--    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"-->
+        <!--                style="-fx-background: transparent;-->
+        <!--                       -fx-background-color: transparent;-->
+        <!--                       -fx-padding: 10;">-->
+
+        <!--        <content>-->
+        <!--            <VBox fx:id="cardContainer"-->
+        <!--                  spacing="14"-->
+        <!--                  alignment="TOP_CENTER"-->
+        <!--                  style="-fx-padding: 25 35;">-->
+        <!--            </VBox>-->
+        <!--        </content>-->
+
+        <!--    </ScrollPane>-->
+        <!--</VBox>-->
+
+
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+        <!--<?import javafx.scene.control.Button?>-->
+        <!--<?import javafx.scene.control.ScrollPane?>-->
+        <!--<?import javafx.scene.layout.VBox?>-->
+        <!--<?import javafx.scene.text.Text?>-->
+
+        <!--<VBox xmlns:fx="http://javafx.com/fxml"-->
+        <!--      fx:controller="com.example.TopicResultController"-->
+        <!--      spacing="20"-->
+        <!--      style="-fx-background-color: #0f172a;-->
+        <!--             -fx-padding: 20;">-->
+
+        <!--    &lt;!&ndash; Back Button &ndash;&gt;-->
+        <!--    <Button text="← Back"-->
+        <!--            onAction="#handleBack"-->
+        <!--            style="-fx-background-color: #334155;-->
+        <!--                   -fx-text-fill: white;-->
+        <!--                   -fx-background-radius: 8;-->
+        <!--                   -fx-padding: 6 12;" />-->
+
+        <!--    &lt;!&ndash; Topic Title &ndash;&gt;-->
+        <!--    <Text fx:id="topicTitle"-->
+        <!--          style="-fx-fill: white;-->
+        <!--                 -fx-font-size: 22;-->
+        <!--                 -fx-font-weight: bold;" />-->
+
+        <!--    &lt;!&ndash; Scrollable Cards &ndash;&gt;-->
+        <!--    <ScrollPane fitToWidth="true"-->
+        <!--                style="-fx-background: transparent;">-->
+
+        <!--        <content>-->
+        <!--            <VBox fx:id="cardContainer"-->
+        <!--                  spacing="15"-->
+        <!--                  alignment="TOP_CENTER"-->
+        <!--                  style="-fx-padding: 10;">-->
+        <!--            </VBox>-->
+        <!--        </content>-->
+
+        <!--    </ScrollPane>-->
+
+        <!--</VBox>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+        <!--<?import javafx.scene.control.ScrollPane?>-->
+        <!--<?import javafx.scene.layout.VBox?>-->
+        <!--<?import javafx.scene.text.Text?>-->
+
+        <!--<VBox xmlns:fx="http://javafx.com/fxml"-->
+        <!--      fx:controller="com.example.TopicResultController"-->
+        <!--      spacing="20"-->
+        <!--      style="-fx-background-color: #0f172a;-->
+        <!--             -fx-padding: 20;">-->
+
+        <!--    <Text fx:id="topicTitle"-->
+        <!--          style="-fx-fill: white;-->
+        <!--                 -fx-font-size: 22;-->
+        <!--                 -fx-font-weight: bold;" />-->
+
+        <!--    <ScrollPane fitToWidth="true"-->
+        <!--                style="-fx-background: transparent;">-->
+
+        <!--        <content>-->
+        <!--            <VBox fx:id="cardContainer"-->
+        <!--                  spacing="15"-->
+        <!--                  alignment="TOP_CENTER"-->
+        <!--                  style="-fx-padding: 10;">-->
+        <!--            </VBox>-->
+        <!--        </content>-->
+
+        <!--    </ScrollPane>-->
+
+        <!--</VBox>-->

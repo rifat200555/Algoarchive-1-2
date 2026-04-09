@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.FullArchiveController"
+      prefWidth="1050" prefHeight="800"
+      style="-fx-background-color: linear-gradient(to bottom right, #0a0a0a, #0f172a, #1a1a2e);">
+
+    <!-- NO <effect> tag on this HBox — that was blocking button clicks -->
+    <HBox alignment="CENTER_LEFT" spacing="22"
+          style="-fx-padding: 28 40;
+                 -fx-background-color: linear-gradient(to right, #0f172a, #1e293b);
+                 -fx-border-color: #1e3a5f;
+                 -fx-border-width: 0 0 1.5 0;">
+
+        <Button text="← DASHBOARD" onAction="#handleBack"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: #38bdf8;
+                       -fx-border-color: #38bdf8;
+                       -fx-border-width: 1.8;
+                       -fx-border-radius: 25;
+                       -fx-background-radius: 25;
+                       -fx-font-weight: 900;
+                       -fx-font-size: 13;
+                       -fx-font-family: 'Segoe UI';
+                       -fx-padding: 10 25;
+                       -fx-cursor: hand;"/>
+
+        <VBox spacing="4">
+            <Text text="⚡ ALGORITHMIC VAULT"
+                  style="-fx-fill: #f1f5f9;
+                         -fx-font-size: 28;
+                         -fx-font-weight: 900;
+                         -fx-font-family: 'Segoe UI';"/>
+            <Text text="Master your logic, one problem at a time"
+                  style="-fx-fill: #38bdf8;
+                         -fx-font-size: 14;
+                         -fx-font-weight: 800;
+                         -fx-font-family: 'Segoe UI';"/>
+        </VBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background: transparent;
+                       -fx-background-color: transparent;
+                       -fx-border-color: transparent;">
+        <VBox fx:id="mainContainer" spacing="30"
+              style="-fx-padding: 40;
+                     -fx-background-color: transparent;">
+        </VBox>
+    </ScrollPane>
+</VBox>

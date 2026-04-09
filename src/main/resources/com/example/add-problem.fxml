@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:id="rootPane"
+           style="-fx-background-color: linear-gradient(to bottom right, #0a0a0a, #0f172a, #0a0a0a);"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.AddProblemController">
+
+    <ScrollPane fitToWidth="true"
+                style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;"
+                vbarPolicy="AS_NEEDED"
+                hbarPolicy="NEVER">
+
+        <VBox alignment="TOP_CENTER" spacing="30" style="-fx-padding: 55 50 70 50;">
+
+            <VBox spacing="28" maxWidth="920" alignment="TOP_LEFT">
+
+                <!-- ═══════════ HEADER ═══════════ -->
+                <HBox alignment="CENTER_LEFT" spacing="18">
+                    <VBox spacing="8">
+                        <Text text="⚡ ARCHIVE NEW PROBLEM"
+                              style="-fx-fill: #f1f5f9; -fx-font-size: 42; -fx-font-weight: 900; -fx-font-family: 'Segoe UI';">
+                            <effect>
+                                <DropShadow radius="28" color="rgba(6, 182, 212, 0.45)"/>
+                            </effect>
+                        </Text>
+                        <Text text="Document your latest conquest. Every problem solved is a step forward."
+                              style="-fx-fill: #06b6d4; -fx-font-size: 16; -fx-font-weight: 800; -fx-font-family: 'Segoe UI';"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ═══════════ MAIN CARD ═══════════ -->
+                <VBox spacing="10"
+                      style="-fx-background-color: linear-gradient(to bottom right, #1e293b, #162033);
+                             -fx-padding: 44 42 44 42;
+                             -fx-background-radius: 22;
+                             -fx-border-color: rgba(6, 182, 212, 0.35);
+                             -fx-border-radius: 22;
+                             -fx-border-width: 1.5;">
+                    <effect>
+                        <DropShadow radius="35" color="rgba(6, 182, 212, 0.10)"/>
+                    </effect>
+
+                    <!-- TITLE -->
+                    <Label text="PROBLEM TITLE"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 2 2;"/>
+                    <TextField fx:id="titleField"
+                               promptText="e.g. Watermelon — CF 4A"
+                               style="-fx-background-color: #0c0c1a;
+                                      -fx-text-fill: #f1f5f9;
+                                      -fx-font-size: 15;
+                                      -fx-font-weight: 800;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-prompt-text-fill: rgba(148,163,184,0.45);
+                                      -fx-padding: 15 18 15 18;
+                                      -fx-background-radius: 12;
+                                      -fx-border-radius: 12;
+                                      -fx-border-color: rgba(51,65,85,0.8);
+                                      -fx-border-width: 1.5;
+                                      -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.06), 12, 0, 0, 3);"/>
+
+                    <Region prefHeight="6"/>
+
+                    <!-- LINK -->
+                    <Label text="URL / LINK"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 2 2;"/>
+                    <TextField fx:id="linkField"
+                               promptText="https://codeforces.com/problemset/problem/4/A"
+                               style="-fx-background-color: #0c0c1a;
+                                      -fx-text-fill: #f1f5f9;
+                                      -fx-font-size: 15;
+                                      -fx-font-weight: 800;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-prompt-text-fill: rgba(148,163,184,0.45);
+                                      -fx-padding: 15 18 15 18;
+                                      -fx-background-radius: 12;
+                                      -fx-border-radius: 12;
+                                      -fx-border-color: rgba(51,65,85,0.8);
+                                      -fx-border-width: 1.5;
+                                      -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.06), 12, 0, 0, 3);"/>
+
+                    <Region prefHeight="4"/>
+                    <Separator style="-fx-opacity: 0.08;"/>
+                    <Region prefHeight="4"/>
+
+                    <!-- PLATFORM -->
+                    <Label text="PLATFORM"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 4 2;"/>
+                    <FlowPane fx:id="platformPane" hgap="12" vgap="12"
+                              style="-fx-padding: 2 0 8 0;"/>
+
+                    <!-- DIFFICULTY -->
+                    <Label text="DIFFICULTY"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 4 2;"/>
+                    <FlowPane fx:id="difficultyPane" hgap="12" vgap="12"
+                              style="-fx-padding: 2 0 8 0;"/>
+
+                    <!-- DATA STRUCTURE -->
+                    <Label text="DATA STRUCTURE"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 4 2;"/>
+                    <FlowPane fx:id="dsPane" hgap="12" vgap="12"
+                              style="-fx-padding: 2 0 8 0;"/>
+
+                    <!-- ALGORITHM -->
+                    <Label text="ALGORITHM"
+                           style="-fx-text-fill: #06b6d4; -fx-font-size: 13; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-padding: 0 0 4 2;"/>
+                    <FlowPane fx:id="algoPane" hgap="12" vgap="12"
+                              style="-fx-padding: 2 0 8 0;"/>
+
+                    <Region prefHeight="6"/>
+                    <Separator style="-fx-opacity: 0.08;"/>
+                    <Region prefHeight="8"/>
+
+                    <!-- ═══════════ BUTTONS ═══════════ -->
+                    <Button text="⚡  SAVE TO ARCHIVE"
+                            onAction="#handleSave"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: linear-gradient(to right, #06b6d4, #0891b2);
+                                   -fx-text-fill: #0a0a0a;
+                                   -fx-font-size: 16;
+                                   -fx-font-weight: 900;
+                                   -fx-font-family: 'Segoe UI';
+                                   -fx-padding: 18 24 18 24;
+                                   -fx-background-radius: 14;
+                                   -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.40), 22, 0.3, 0, 7);"/>
+
+                    <Region prefHeight="2"/>
+
+                    <Button text="←  CANCEL / BACK"
+                            onAction="#handleCancel"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: rgba(15,15,26,0.6);
+                                   -fx-text-fill: #94a3b8;
+                                   -fx-font-size: 15;
+                                   -fx-font-weight: 800;
+                                   -fx-font-family: 'Segoe UI';
+                                   -fx-padding: 16 24 16 24;
+                                   -fx-background-radius: 14;
+                                   -fx-border-color: rgba(51,65,85,0.7);
+                                   -fx-border-width: 1.5;
+                                   -fx-border-radius: 14;
+                                   -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 4);"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</StackPane>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+        <!--<?import javafx.geometry.Insets?>-->
+        <!--<?import javafx.scene.control.*?>-->
+        <!--<?import javafx.scene.layout.*?>-->
+        <!--<?import javafx.scene.text.Text?>-->
+        <!--<?import javafx.scene.effect.DropShadow?>-->
+
+        <!--<StackPane fx:id="rootPane"-->
+        <!--           style="-fx-background-color: linear-gradient(to bottom right, #0a0a0a, #0f172a, #0a0a0a);"-->
+        <!--           xmlns:fx="http://javafx.com/fxml"-->
+        <!--           fx:controller="com.example.AddProblemController">-->
+
+        <!--    <ScrollPane fitToWidth="true"-->
+        <!--                style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;"-->
+        <!--                vbarPolicy="AS_NEEDED"-->
+        <!--                hbarPolicy="NEVER">-->
+
+        <!--        <VBox alignment="TOP_CENTER" spacing="30" style="-fx-padding: 55 50 70 50;">-->
+
+        <!--            <VBox spacing="28" maxWidth="920" alignment="TOP_LEFT">-->
+
+        <!--                <HBox alignment="CENTER_LEFT" spacing="18">-->
+        <!--                    <VBox spacing="6">-->
+        <!--                        <Text text="⚡ ARCHIVE NEW PROBLEM"-->
+        <!--                              style="-fx-fill: #f1f5f9; -fx-font-size: 38; -fx-font-weight: 900; -fx-font-family: 'Segoe UI';">-->
+        <!--                            <effect>-->
+        <!--                                <DropShadow radius="22" color="rgba(6, 182, 212, 0.35)"/>-->
+        <!--                            </effect>-->
+        <!--                        </Text>-->
+        <!--                        <Text text="Document your latest conquest. Every problem solved is a step forward."-->
+        <!--                              style="-fx-fill: #06b6d4; -fx-font-size: 14; -fx-font-weight: 800; -fx-font-family: 'Segoe UI';"/>-->
+        <!--                    </VBox>-->
+        <!--                </HBox>-->
+
+        <!--                <VBox spacing="26"-->
+        <!--                      style="-fx-background-color: linear-gradient(to bottom right, #1e293b, #162033);-->
+        <!--                             -fx-padding: 42 40 42 40;-->
+        <!--                             -fx-background-radius: 20;-->
+        <!--                             -fx-border-color: rgba(6, 182, 212, 0.4);-->
+        <!--                             -fx-border-radius: 20;-->
+        <!--                             -fx-border-width: 1.5;">-->
+
+        <!--                    <Label text="PROBLEM TITLE"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+
+        <!--                    <TextField fx:id="titleField"-->
+        <!--                               promptText="e.g. Watermelon — CF 4A"/>-->
+
+        <!--                    <Label text="URL / LINK"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+
+        <!--                    <TextField fx:id="linkField"-->
+        <!--                               promptText="https://codeforces.com/problemset/problem/4/A"/>-->
+
+        <!--                    <Separator/>-->
+
+        <!--                    <Label text="PLATFORM"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+        <!--                    <FlowPane fx:id="platformPane" hgap="10" vgap="10"/>-->
+
+        <!--                    <Label text="DIFFICULTY"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+        <!--                    <FlowPane fx:id="difficultyPane" hgap="10" vgap="10"/>-->
+
+        <!--                    <Label text="DATA STRUCTURE"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+        <!--                    <FlowPane fx:id="dsPane" hgap="10" vgap="10"/>-->
+
+        <!--                    <Label text="ALGORITHM"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 11.5; -fx-font-weight: 900;"/>-->
+        <!--                    <FlowPane fx:id="algoPane" hgap="10" vgap="10"/>-->
+
+        <!--                    <Separator/>-->
+
+        <!--                    <Button text="SAVE TO ARCHIVE"-->
+        <!--                            onAction="#handleSave"-->
+        <!--                            maxWidth="Infinity"/>-->
+
+        <!--                    <Button text="← CANCEL / BACK"-->
+        <!--                            onAction="#handleCancel"-->
+        <!--                            maxWidth="Infinity"/>-->
+
+        <!--                </VBox>-->
+        <!--            </VBox>-->
+        <!--        </VBox>-->
+        <!--    </ScrollPane>-->
+        <!--</StackPane>-->
+
+
+
+
+
+
+
+
+
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+        <!--<?import javafx.geometry.Insets?>-->
+        <!--<?import javafx.scene.control.*?>-->
+        <!--<?import javafx.scene.layout.*?>-->
+        <!--<?import javafx.scene.text.Text?>-->
+        <!--<?import javafx.scene.effect.DropShadow?>-->
+
+        <!--<StackPane fx:id="rootPane"-->
+        <!--           style="-fx-background-color: linear-gradient(to bottom, #0a0a0a, #111827, #0a0a0a);"-->
+        <!--           xmlns:fx="http://javafx.com/fxml"-->
+        <!--           fx:controller="com.example.AddProblemController">-->
+
+        <!--    <ScrollPane fitToWidth="true"-->
+        <!--                style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;"-->
+        <!--                vbarPolicy="AS_NEEDED"-->
+        <!--                hbarPolicy="NEVER">-->
+
+        <!--        <VBox alignment="TOP_CENTER" spacing="30" style="-fx-padding: 65 45 70 45;">-->
+
+        <!--            <VBox spacing="25" maxWidth="950" alignment="TOP_LEFT">-->
+
+        <!--                &lt;!&ndash; Header &ndash;&gt;-->
+        <!--                <VBox spacing="10">-->
+        <!--                    <Text text="ARCHIVE NEW PROBLEM"-->
+        <!--                          style="-fx-fill: #e2e8f0; -fx-font-size: 42; -fx-font-weight: 900; -fx-font-family: 'Segoe UI'; -fx-letter-spacing: 2px;">-->
+        <!--                        <effect>-->
+        <!--                            <DropShadow radius="18" color="rgba(6, 182, 212, 0.28)"/>-->
+        <!--                        </effect>-->
+        <!--                    </Text>-->
+
+        <!--                    <Text text="Add your latest conquest to the database."-->
+        <!--                          style="-fx-fill: #06b6d4; -fx-font-size: 15; -fx-font-weight: 700; -fx-font-family: 'Segoe UI';"/>-->
+        <!--                </VBox>-->
+
+        <!--                &lt;!&ndash; Main Card &ndash;&gt;-->
+        <!--                <VBox spacing="22"-->
+        <!--                      style="-fx-background-color: #1a1a2e;-->
+        <!--                             -fx-padding: 38;-->
+        <!--                             -fx-background-radius: 18;-->
+        <!--                             -fx-border-color: rgba(6, 182, 212, 0.9);-->
+        <!--                             -fx-border-radius: 18;-->
+        <!--                             -fx-border-width: 1.6;">-->
+        <!--                    <effect>-->
+        <!--                        <DropShadow radius="30" color="rgba(6, 182, 212, 0.12)"/>-->
+        <!--                    </effect>-->
+
+        <!--                    &lt;!&ndash; TITLE &ndash;&gt;-->
+        <!--                    <Label text="PROBLEM TITLE"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <TextField fx:id="titleField" promptText="e.g. Watermelon"-->
+        <!--                               style="-fx-background-color: #0f0f1a;-->
+        <!--                                      -fx-text-fill: white;-->
+        <!--                                      -fx-prompt-text-fill: rgba(148,163,184,0.55);-->
+        <!--                                      -fx-padding: 13;-->
+        <!--                                      -fx-font-size: 14;-->
+        <!--                                      -fx-font-weight: 700;-->
+        <!--                                      -fx-border-color: rgba(51,65,85,0.9);-->
+        <!--                                      -fx-border-width: 1.4;-->
+        <!--                                      -fx-background-radius: 10;-->
+        <!--                                      -fx-border-radius: 10;"/>-->
+
+        <!--                    &lt;!&ndash; LINK &ndash;&gt;-->
+        <!--                    <Label text="URL / LINK"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <TextField fx:id="linkField" promptText="https://codeforces.com/..."-->
+        <!--                               style="-fx-background-color: #0f0f1a;-->
+        <!--                                      -fx-text-fill: white;-->
+        <!--                                      -fx-prompt-text-fill: rgba(148,163,184,0.55);-->
+        <!--                                      -fx-padding: 13;-->
+        <!--                                      -fx-font-size: 14;-->
+        <!--                                      -fx-font-weight: 700;-->
+        <!--                                      -fx-border-color: rgba(51,65,85,0.9);-->
+        <!--                                      -fx-border-width: 1.4;-->
+        <!--                                      -fx-background-radius: 10;-->
+        <!--                                      -fx-border-radius: 10;"/>-->
+
+        <!--                    &lt;!&ndash; PLATFORM &ndash;&gt;-->
+        <!--                    <Label text="PLATFORM"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <FlowPane fx:id="platformPane" hgap="10" vgap="10"-->
+        <!--                              style="-fx-padding: 6 0 0 0;"/>-->
+
+        <!--                    &lt;!&ndash; DIFFICULTY &ndash;&gt;-->
+        <!--                    <Label text="DIFFICULTY"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <FlowPane fx:id="difficultyPane" hgap="10" vgap="10"-->
+        <!--                              style="-fx-padding: 6 0 0 0;"/>-->
+
+        <!--                    &lt;!&ndash; DS &ndash;&gt;-->
+        <!--                    <Label text="DATA STRUCTURE"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <FlowPane fx:id="dsPane" hgap="10" vgap="10"-->
+        <!--                              style="-fx-padding: 6 0 0 0;"/>-->
+
+        <!--                    &lt;!&ndash; ALGO &ndash;&gt;-->
+        <!--                    <Label text="ALGORITHM"-->
+        <!--                           style="-fx-text-fill: #06b6d4; -fx-font-size: 12; -fx-font-weight: 900; -fx-letter-spacing: 1px;"/>-->
+        <!--                    <FlowPane fx:id="algoPane" hgap="10" vgap="10"-->
+        <!--                              style="-fx-padding: 6 0 0 0;"/>-->
+
+        <!--                    <Separator style="-fx-opacity: 0.12; -fx-padding: 12 0 10 0;"/>-->
+
+        <!--                    &lt;!&ndash; BUTTONS &ndash;&gt;-->
+        <!--                    <Button text="SAVE TO ARCHIVE" onAction="#handleSave" maxWidth="Infinity"-->
+        <!--                            style="-fx-background-color: #06b6d4;-->
+        <!--                                   -fx-text-fill: #0a0a0a;-->
+        <!--                                   -fx-font-weight: 900;-->
+        <!--                                   -fx-font-size: 14;-->
+        <!--                                   -fx-padding: 16;-->
+        <!--                                   -fx-background-radius: 12;-->
+        <!--                                   -fx-cursor: hand;-->
+        <!--                                   -fx-effect: dropshadow(gaussian, rgba(6,182,212,0.25), 18, 0.25, 0, 6);"/>-->
+
+        <!--                    <Button text="CANCEL / BACK" onAction="#handleCancel" maxWidth="Infinity"-->
+        <!--                            style="-fx-background-color: rgba(15,15,26,0.25);-->
+        <!--                                   -fx-text-fill: #94a3b8;-->
+        <!--                                   -fx-font-weight: 800;-->
+        <!--                                   -fx-font-size: 13;-->
+        <!--                                   -fx-border-color: rgba(51,65,85,0.95);-->
+        <!--                                   -fx-border-width: 1.4;-->
+        <!--                                   -fx-border-radius: 12;-->
+        <!--                                   -fx-background-radius: 12;-->
+        <!--                                   -fx-padding: 14;-->
+        <!--                                   -fx-cursor: hand;"/>-->
+        <!--                </VBox>-->
+        <!--            </VBox>-->
+        <!--        </VBox>-->
+        <!--    </ScrollPane>-->
+        <!--</StackPane>-->
